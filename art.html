@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Art — nitchtuna</title>
+<meta name="description" content="Art by Sampurna Biswas (nitchtuna).">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f5f2ed'/%3E%3Ctext x='32' y='46' font-size='44' font-family='Arial' font-weight='700' text-anchor='middle' fill='%233a304a'%3En%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ed;--ink:#3a304a;--soft:#60586c;--tag:#96909c;--line:#e0dbd2;--tile:#ebe6dd}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(18px,5vw,56px) 24px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.back{color:var(--soft);text-decoration:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.back:hover{color:var(--ink)}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:1.1rem;color:var(--ink);text-decoration:none}
+h1{margin:clamp(40px,9vh,84px) 0 0;font-weight:300;font-size:clamp(3rem,12vw,6rem);line-height:1;letter-spacing:-.03em}
+.intro{margin:16px 0 0;color:var(--soft);max-width:34rem;font-weight:300;font-size:1.05rem;line-height:1.6}
+.grid{columns:2 150px;column-gap:14px;margin-top:clamp(36px,7vh,64px)}
+@media(min-width:820px){.grid{columns:3;column-gap:18px}}
+.tile{break-inside:avoid;margin:0 0 14px;cursor:zoom-in}
+@media(min-width:820px){.tile{margin-bottom:18px}}
+.tile img{display:block;width:100%;height:auto;background:var(--tile)}
+.tile figcaption{padding:8px 2px 0;font-size:.82rem;color:var(--soft);display:flex;justify-content:space-between;gap:8px}
+.tile figcaption span:last-child{color:var(--tag)}
+.tile.empty{cursor:default}
+.tile.empty .ph{aspect-ratio:4/5;background:var(--tile);display:flex;align-items:center;justify-content:center;color:var(--tag);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
+.tile.empty:nth-child(3n+2) .ph{aspect-ratio:1/1}
+.tile.empty:nth-child(3n) .ph{aspect-ratio:3/4}
+footer{max-width:1100px;margin:0 auto;padding:28px clamp(18px,5vw,56px) 44px;display:flex;flex-wrap:wrap;gap:22px;color:var(--soft);font-size:.95rem;border-top:1px solid var(--line)}
+footer a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+footer a:hover{color:var(--ink)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lb{position:fixed;inset:0;background:rgba(245,242,237,.97);display:none;align-items:center;justify-content:center;padding:24px;z-index:10;cursor:zoom-out;flex-direction:column;gap:12px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:82vh;object-fit:contain}
+#lb p{margin:0;color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">← Back</a><a class="brand" href="index.html">nitchtuna</a></div>
+  <h1>Art</h1>
+  <p class="intro">Pen, ink and pattern work, plus whatever else I’m making. Tap any piece to view it larger.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<footer>
+  <a href="mailto:nitchtuna@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>nitchtuna@gmail.com</a>
+  <a href="https://instagram.com/nitchtuna" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@nitchtuna</a>
+</footer>
+<div id="lb" role="dialog" aria-label="Artwork viewer"><img alt=""><p></p></div>
+<script>
+/* ADD YOUR ART HERE
+   1. Upload the image file next to this page (same folder).
+   2. Add a line below with its file name, a title and a medium. */
+const works=[
+  {src:"art-01.jpg",title:"Untitled 01",note:"Pen & ink"},
+  {src:"art-02.jpg",title:"Untitled 02",note:"Pen & ink"},
+  {src:"art-03.jpg",title:"Untitled 03",note:"Digital"},
+  {src:"art-04.jpg",title:"Untitled 04",note:"Digital"},
+  {src:"art-05.jpg",title:"Untitled 05",note:"Pen & ink"},
+  {src:"art-06.jpg",title:"Untitled 06",note:"Digital"}
+];
+const grid=document.getElementById("grid"),lb=document.getElementById("lb"),lbImg=lb.querySelector("img"),lbCap=lb.querySelector("p");
+works.forEach(w=>{
+  const f=document.createElement("figure");f.className="tile";
+  const img=new Image();img.src=w.src;img.alt=w.title;img.loading="lazy";
+  const cap=document.createElement("figcaption");cap.innerHTML="<span></span><span></span>";
+  cap.children[0].textContent=w.title;cap.children[1].textContent=w.note||"";
+  img.onload=()=>{f.onclick=()=>{lbImg.src=w.src;lbImg.alt=w.title;lbCap.textContent=w.title+(w.note?" · "+w.note:"");lb.classList.add("on")}};
+  img.onerror=()=>{img.remove();f.classList.add("empty");const p=document.createElement("div");p.className="ph";p.textContent="Coming soon";f.prepend(p)};
+  f.append(img,cap);grid.append(f);
+});
+lb.onclick=()=>lb.classList.remove("on");
+addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+</script>
+</body>
+</html>
